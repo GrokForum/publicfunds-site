@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en-ZA">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'none'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta name="referrer" content="no-referrer">
+<link rel="icon" href="data:,">
+<title>DRAFT · Methodology · PublicFunds SA</title>
+<link rel="canonical" href="https://publicfunds.grokforum.site/method/">
+<style>
+body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;line-height:1.55;color:#14202b;background:#f6f8fa}
+a{color:#0b5e43}a:focus-visible{outline:3px solid #1b5fd1;outline-offset:2px}
+.skip{position:absolute;left:-999px;top:0;background:#fff;padding:.5rem 1rem;z-index:10}.skip:focus{left:.5rem}
+.draft{background:#4a1d0a;color:#fff;font-size:.92rem}.draft p{max-width:820px;margin:0 auto;padding:.45rem 1rem}.draft a{color:#fff;text-decoration:underline}
+main{max-width:820px;margin:0 auto;padding:1rem 1rem 2rem;background:#fff}
+h1{font-size:1.6rem;line-height:1.25}h2{font-size:1.15rem;margin-top:1.6rem}
+footer{max-width:820px;margin:0 auto;padding:1rem;color:#566370;font-size:.88rem}
+@media (prefers-color-scheme:dark){body{color:#e6edf3;background:#0f161d}main{background:#16202a}a{color:#6fd3a8}footer{color:#9aa7b4}}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<div class="draft" role="note"><p><strong>DRAFT.</strong> This site is a draft. It is built only from the public record: official published data, shown as found, with each source cited. <a href="/privacy/">Privacy and contact</a></p></div>
+<main id="main">
+<h1>Methodology</h1>
+<p><a href="/apps/public-dashboard/">Back to the PublicFunds SA dashboard</a></p>
+<p>This page describes how PublicFunds SA is built and what it publishes. It covers only what the pipeline actually does. It invents nothing. A live list of sources and their last-check status is also on the dashboard at <a href="/apps/public-dashboard/#/sources">Sources &amp; method</a>.</p>
+
+<section id="sources">
+<h2>1. Sources and known limits</h2>
+<p>The public site is built from official open data. The sources in use, as named on the dashboard, are National Treasury, the Auditor-General (via Municipal Money), eTenders, the Department of Mineral and Petroleum Resources, and Statistics South Africa (via the IMF and the OECD).</p>
+<ul>
+<li>Municipal finance, audit opinions and irregular-expenditure figures come from the Municipal Finance Data API (Municipal Money), published by National Treasury.</li>
+<li>Tender award records come from the eTenders OCDS bulk file and any recent updates the live API returned.</li>
+<li>National budget and actual spending figures come from Vulekamali (National Treasury).</li>
+<li>Official fuel prices come from the Department of Mineral and Petroleum Resources.</li>
+<li>Headline consumer prices come from the IMF's republication of Statistics South Africa headline CPI (all urban areas). An OECD copy of Stats SA data is used only as a fallback. Population and household counts are not loaded yet.</li>
+<li>Payments by national and provincial departments from the Procurement Payments Dashboard can only be exported by hand and are not loaded yet.</li>
+<li>The Register of Restricted Suppliers is used to count leads. Names of natural persons from that register are not published on this site.</li>
+</ul>
+<p>These known limits also apply:</p>
+<ul>
+<li>The latest financial year (2024/25) has no audited results, irregular-expenditure figures or audit opinions in the Municipal Money data yet.</li>
+<li>Many published tender awards have no value or a R0 placeholder. Those values are shown as unknown, never as zero.</li>
+<li>The eTenders live API often fails, so tender data comes from the monthly bulk file plus whatever recent updates the API returned.</li>
+<li>Statistics South Africa's website blocks automated downloads, which is why CPI is read from the IMF republication. Values from January 2025 match Stats SA P0141. Earlier values are the IMF's linked back-series and can differ from Stats SA's rebased figures by about 0.1 to 0.2 index points.</li>
+<li>Fuel-price history on this site starts in January 2019. December 2025 is read from the Department's December 2025 fuel regulations workbook, because that month is not in the yearly history tables.</li>
+</ul>
+</section>
+
+<section id="ingest">
+<h2>2. Ingest</h2>
+<p>A scheduled pipeline downloads each source that can be fetched automatically. It keeps an unchanged copy of each file with a checksum. Sources that cannot be fetched automatically, such as the Procurement Payments Dashboard, need a manual export and are not loaded until that export is provided.</p>
+</section>
+
+<section id="warehouse">
+<h2>3. Warehouse build</h2>
+<p>The pipeline rebuilds a warehouse from those raw copies. Money is stored in cents and shown in rand. Unknown values are left blank, never set to zero. For every municipality and financial year, the site records which data types exist (present, partial, missing or not applicable) and why.</p>
+</section>
+
+<section id="quality">
+<h2>4. Data-quality gate</h2>
+<p>Data-quality checks run on every build. If any check fails, the build is not releasable and the public export is not written.</p>
+</section>
+
+<section id="flags">
+<h2>5. Flags and review</h2>
+<p>Automated checks look for patterns that are worth a closer look. These are indicators, not findings. A flag is published only when its review status is confirmed and the evidence has not changed since it was confirmed. A flag that names a supplier needs two different reviewers to confirm it on the same evidence. Unconfirmed automated leads are never published; the site shows only how many there are.</p>
+<p>Some checks stay in the review queue and are never published, even when confirmed: the fuel unit-price check, and the tender-threshold splitting, repeat-award and just-below-threshold checks.</p>
+</section>
+
+<section id="export">
+<h2>6. Public exports and masking</h2>
+<p>The public JSON files under <a href="/public-data/v1/manifest.json">public-data/v1</a> are what the dashboard reads. The export includes only confirmed flags, as set out above.</p>
+<p>Tender award records include supplier names as National Treasury's eTenders portal publishes them, subject to the following masks. A one-person supplier is masked whether or not the name carries a personal title (for example Mr, Mrs or Dr). The mask is the first character, five asterisks, then the last character. When a row is masked, the document link is removed, and other fields on that row that still contain the name are redacted. A document file name that itself carries a personal title is also cleared, even if the supplier is an organisation. Official municipality names are not masked. Anything with the shape of a South African ID number is removed from the export. Where a supplier is a natural person on the restricted-supplier register, the public export shows the placeholder "(name withheld)" rather than the name.</p>
+</section>
+
+<section id="refresh">
+<h2>7. Daily refresh</h2>
+<p>A scheduled daily refresh runs the ingest, rebuilds the warehouse, and runs the data-quality checks. The public data, and then the public site, are published only after a successful build. If a check fails, that night's publish does not go ahead.</p>
+</section>
+
+<section id="limits">
+<h2>8. Limits and E&amp;OE</h2>
+<p>This site is a draft. It shows official public data as published, gaps included. Blank or "unknown" means the figure is not available, never zero. The site shows indicators, not findings of wrongdoing. Findings are subject to the source data. E&amp;OE.</p>
+<p>To report an error, send an e-mail to <a href="mailto:privacy@grokforum.site">privacy@grokforum.site</a>. Confirmed errors will be retracted. See also <a href="/privacy/">Privacy and contact</a>.</p>
+</section>
+</main>
+<footer><p>PublicFunds SA · <a href="/apps/public-dashboard/">Dashboard</a> · <a href="/privacy/">Privacy and contact</a> · <a href="/method/">Methodology</a></p>
+<p>E&amp;OE. Findings are subject to the source data. <a href="/method/">Our methodology is published</a>. Report errors to <a href="mailto:privacy@grokforum.site">privacy@grokforum.site</a>; confirmed errors will be retracted.</p>
+<p><a href="https://watch.grokforum.site/">Part of the Watch network — watch.grokforum.site</a></p></footer>
+</body>
+</html>
