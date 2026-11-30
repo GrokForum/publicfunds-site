@@ -13,7 +13,7 @@ The following paths are software under this licence, except for material
 excluded below:
 
 - `apps/`
-- the markup of `index.html`, `404.html` and `privacy/`, as software
+- the markup of `index.html`, `404.html`, `privacy/` and `method/`, as software
 
 ## Official and third-party material (not under this licence)
 
