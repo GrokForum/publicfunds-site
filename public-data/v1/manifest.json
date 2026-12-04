@@ -2,11 +2,11 @@
  "schema": "publicfunds.public-data/v1",
  "schema_version": "1.0.0",
  "kind": "manifest",
- "generated_at_sast": "2026-12-03T03:27:17+02:00",
+ "generated_at_sast": "2026-12-04T03:26:03+02:00",
  "build": {
-  "id": "B20261203T012312Z",
-  "as_of": "2026-12-03",
-  "code_commit": "6dd9c20",
+  "id": "B20261204T012048Z",
+  "as_of": "2026-12-04",
+  "code_commit": "d568c27",
   "data_quality": {
    "pass": 58,
    "warn": 1,
@@ -67,8 +67,8 @@
   },
   {
    "name": "changes.json",
-   "bytes": 31317,
-   "sha256": "f3112a70e5568544462f49201229885e095e1c9766a1ae9e80a2900eae4b31ce"
+   "bytes": 32129,
+   "sha256": "01e21d267fc3cda54b37ab6146098fe3eed47870a0d4c0d58364ef689fe1174b"
   },
   {
    "name": "coverage.json",
@@ -78,12 +78,12 @@
   {
    "name": "departments.json",
    "bytes": 46085,
-   "sha256": "0186d7610db9921638910226e67cb16e7b6988b688125c76dda74cdbcbd39b6f"
+   "sha256": "189f76818d04784865dca37cd114c3a046a8c58d7f1f022d1564bef705b7b49a"
   },
   {
    "name": "feed.json",
    "bytes": 10995,
-   "sha256": "77c1e6d18b731816629c1137a6629e168eee7fb8883ad74b2989d196c79b788f"
+   "sha256": "76f5dc435e184dfaec8f888d8b83efc636bf97a84679ed55aee605b528037050"
   },
   {
    "name": "flags.json",
@@ -93,12 +93,12 @@
   {
    "name": "municipalities.json",
    "bytes": 1525532,
-   "sha256": "872a640a08a2b4f54ef0215451946f894e082095f1ce5e42251fc430e49b51a4"
+   "sha256": "271f7747277035c0dc3e6b9024e3dcd51e5f2a913d717e4ca33a4de8e971a9ee"
   },
   {
    "name": "prices.json",
    "bytes": 42508,
-   "sha256": "1117989f607072c717cc85f6ceeb34e0d066a1197be26b016d30d5a41a871d5c"
+   "sha256": "14e4256628c1571acbdfd55d424bd0f5b4d12c2ea0333342347573a4dc130233"
   },
   {
    "name": "tenders-summary.json",
@@ -224,7 +224,7 @@
    "page": "https://mfma-2024.agsa.co.za/",
    "licence": null,
    "last_run_status": "unchanged",
-   "last_run_sast": "2026-12-03T03:23:12+02:00",
+   "last_run_sast": "2026-12-04T03:20:48+02:00",
    "last_new_data_sast": "2026-10-20T08:05:11+02:00",
    "last_checked_sast": "2026-10-20T08:05:11+02:00",
    "raw_files": 4,
@@ -266,9 +266,9 @@
    "page": "https://www.dmpr.gov.za/Branches/Petroleum-Resources/Fuel-Prices",
    "licence": "Public government information (DMPR / CEF). Source: DMPR, https://www.dmpr.gov.za/Terms-Conditions . (c) Department of Mineral and Petroleum Resources; reproduced as published; no commercial use",
    "last_run_status": "unchanged",
-   "last_run_sast": "2026-12-03T03:23:09+02:00",
+   "last_run_sast": "2026-12-04T03:20:44+02:00",
    "last_new_data_sast": "2026-11-12T02:57:04+02:00",
-   "last_checked_sast": "2026-12-03T03:23:09+02:00",
+   "last_checked_sast": "2026-12-04T03:20:44+02:00",
    "raw_files": 10,
    "freshness_slo_days": 35,
    "problem": null
@@ -280,10 +280,10 @@
    "page": "https://data.etenders.gov.za/",
    "licence": "CC BY 4.0 (portal) / PDDL (API spec): attribute National Treasury",
    "last_run_status": "partial",
-   "last_run_sast": "2026-12-03T03:22:48+02:00",
-   "last_new_data_sast": "2026-12-03T03:22:11+02:00",
-   "last_checked_sast": "2026-12-03T03:22:11+02:00",
-   "raw_files": 96,
+   "last_run_sast": "2026-12-04T03:20:25+02:00",
+   "last_new_data_sast": "2026-12-04T03:19:48+02:00",
+   "last_checked_sast": "2026-12-04T03:19:48+02:00",
+   "raw_files": 97,
    "freshness_slo_days": 2,
    "problem": "delta page 2: https://ocds-api.etenders.gov.za/api/OCDSReleases failed after 5 attempts: HTTP 500"
   },
@@ -294,9 +294,9 @@
    "page": "https://data.imf.org/en/datasets/IMF.STA:CPI",
    "licence": "Source: International Monetary Fund, Consumer Price Index (CPI), https://data.imf.org/en/datasets/IMF.STA:CPI; IMF terms for statistical data; underlying data: Stats SA headline CPI (all urban areas)",
    "last_run_status": "ok",
-   "last_run_sast": "2026-12-03T03:23:12+02:00",
-   "last_new_data_sast": "2026-12-03T03:23:12+02:00",
-   "last_checked_sast": "2026-12-03T03:23:12+02:00",
+   "last_run_sast": "2026-12-04T03:20:48+02:00",
+   "last_new_data_sast": "2026-12-04T03:20:48+02:00",
+   "last_checked_sast": "2026-12-04T03:20:48+02:00",
    "raw_files": 1,
    "freshness_slo_days": 120,
    "problem": null
@@ -308,9 +308,9 @@
    "page": "https://municipalmoney.gov.za/",
    "licence": "Municipal Money terms of use (attribute National Treasury)",
    "last_run_status": "unchanged",
-   "last_run_sast": "2026-12-03T03:21:57+02:00",
+   "last_run_sast": "2026-12-04T03:19:39+02:00",
    "last_new_data_sast": "2026-10-23T03:05:05+02:00",
-   "last_checked_sast": "2026-12-03T03:21:57+02:00",
+   "last_checked_sast": "2026-12-04T03:19:39+02:00",
    "raw_files": 17,
    "freshness_slo_days": 7,
    "problem": null
@@ -322,9 +322,9 @@
    "page": "https://vulekamali.gov.za/datasets/budgeted-and-actual-national-expenditure",
    "licence": "Vulekamali open data (attribute National Treasury)",
    "last_run_status": "unchanged",
-   "last_run_sast": "2026-12-03T03:23:02+02:00",
+   "last_run_sast": "2026-12-04T03:20:39+02:00",
    "last_new_data_sast": "2026-10-19T09:38:04+02:00",
-   "last_checked_sast": "2026-12-03T03:23:02+02:00",
+   "last_checked_sast": "2026-12-04T03:20:39+02:00",
    "raw_files": 1,
    "freshness_slo_days": 10,
    "problem": null
@@ -336,9 +336,9 @@
    "page": "https://data-explorer.oecd.org/",
    "licence": "CC BY 4.0 (OECD); underlying data: Statistics South Africa",
    "last_run_status": "unchanged",
-   "last_run_sast": "2026-12-03T03:23:09+02:00",
+   "last_run_sast": "2026-12-04T03:20:45+02:00",
    "last_new_data_sast": "2026-10-19T20:36:51+02:00",
-   "last_checked_sast": "2026-12-03T03:23:09+02:00",
+   "last_checked_sast": "2026-12-04T03:20:45+02:00",
    "raw_files": 1,
    "freshness_slo_days": 400,
    "problem": null
@@ -350,7 +350,7 @@
    "page": "https://data.etenders.gov.za/",
    "licence": "National Treasury OCPO",
    "last_run_status": "awaiting_manual_drop",
-   "last_run_sast": "2026-12-03T03:22:51+02:00",
+   "last_run_sast": "2026-12-04T03:20:28+02:00",
    "last_new_data_sast": null,
    "last_checked_sast": null,
    "raw_files": 0,
@@ -364,9 +364,9 @@
    "page": "https://ocpo.treasury.gov.za/",
    "licence": "Public register (National Treasury); used only to count leads, never published here",
    "last_run_status": "unchanged",
-   "last_run_sast": "2026-12-03T03:22:51+02:00",
+   "last_run_sast": "2026-12-04T03:20:28+02:00",
    "last_new_data_sast": "2026-10-19T09:37:48+02:00",
-   "last_checked_sast": "2026-12-03T03:22:51+02:00",
+   "last_checked_sast": "2026-12-04T03:20:28+02:00",
    "raw_files": 1,
    "freshness_slo_days": 8,
    "problem": null
