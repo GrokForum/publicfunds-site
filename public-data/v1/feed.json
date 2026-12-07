@@ -7,6 +7,13 @@
  "language": "en-ZA",
  "items": [
   {
+   "id": "B20261207T012301Z-c5b06926feb76d44",
+   "url": "https://publicfunds.grokforum.site/apps/public-dashboard/#/changes",
+   "title": "New public data: build B20261207T012301Z",
+   "content_text": "+7 fuel price rows (now 672).",
+   "date_published": "2026-12-07T03:27:25+02:00"
+  },
+  {
    "id": "B20261206T012531Z-5a14391778ceb7e1",
    "url": "https://publicfunds.grokforum.site/apps/public-dashboard/#/changes",
    "title": "New public data: build B20261206T012531Z",
@@ -208,13 +215,6 @@
    "title": "New public data: build B20261103T010507Z",
    "content_text": "Figures updated or corrected in: departments.json, municipalities.json, prices.json.",
    "date_published": "2026-11-03T03:06:29+02:00"
-  },
-  {
-   "id": "B20261102T010711Z-01b904659c1bce13",
-   "url": "https://publicfunds.grokforum.site/apps/public-dashboard/#/changes",
-   "title": "New public data: build B20261102T010711Z",
-   "content_text": "Figures updated or corrected in: departments.json, municipalities.json, prices.json.",
-   "date_published": "2026-11-02T03:08:06+02:00"
   }
  ]
 }
