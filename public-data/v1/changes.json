@@ -4,6 +4,46 @@
  "about": "One entry per published build whose data changed, newest first. count_changes compare with the previous published build; counts are totals in that build. Re-publishing identical data adds no entry.",
  "entries": [
   {
+   "build_id": "B20261209T012037Z",
+   "published_sast": "2026-12-09T03:25:10+02:00",
+   "data_hash": "4582201ef83630e8",
+   "summary": [
+    "+20 hidden leads awaiting review (now 369).",
+    "Coverage of core municipal data rose from 64.9% to 65.3%."
+   ],
+   "count_changes": {
+    "leads_hidden": 20
+   },
+   "counts": {
+    "municipalities": 292,
+    "municipalities_current": 257,
+    "municipalities_ceased": 35,
+    "departments": 49,
+    "awards": 9551,
+    "buyers": 488,
+    "fuel_rows": 672,
+    "cpi_months": 225,
+    "flags_confirmed": 0,
+    "leads_hidden": 369
+   },
+   "coverage_pct": 65.3,
+   "coverage_pct_before": 64.9,
+   "files_changed": [
+    "coverage.json",
+    "departments.json",
+    "flags.json",
+    "municipalities.json",
+    "prices.json"
+   ],
+   "files_added": [],
+   "files_removed": [],
+   "data_quality": {
+    "pass": 58,
+    "warn": 1,
+    "fail": 0
+   }
+  },
+  {
    "build_id": "B20261208T012757Z",
    "published_sast": "2026-12-08T03:31:09+02:00",
    "data_hash": "887e1b30d1684bef",
