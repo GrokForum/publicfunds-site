@@ -4,6 +4,41 @@
  "about": "One entry per published build whose data changed, newest first. count_changes compare with the previous published build; counts are totals in that build. Re-publishing identical data adds no entry.",
  "entries": [
   {
+   "build_id": "B20261210T012324Z",
+   "published_sast": "2026-12-10T03:26:33+02:00",
+   "data_hash": "8b7e663113973452",
+   "summary": [
+    "Figures updated or corrected in: departments.json, municipalities.json, prices.json."
+   ],
+   "count_changes": {},
+   "counts": {
+    "municipalities": 292,
+    "municipalities_current": 257,
+    "municipalities_ceased": 35,
+    "departments": 49,
+    "awards": 9551,
+    "buyers": 488,
+    "fuel_rows": 672,
+    "cpi_months": 225,
+    "flags_confirmed": 0,
+    "leads_hidden": 369
+   },
+   "coverage_pct": 65.3,
+   "coverage_pct_before": 65.3,
+   "files_changed": [
+    "departments.json",
+    "municipalities.json",
+    "prices.json"
+   ],
+   "files_added": [],
+   "files_removed": [],
+   "data_quality": {
+    "pass": 58,
+    "warn": 1,
+    "fail": 0
+   }
+  },
+  {
    "build_id": "B20261209T012037Z",
    "published_sast": "2026-12-09T03:25:10+02:00",
    "data_hash": "4582201ef83630e8",
