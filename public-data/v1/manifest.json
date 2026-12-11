@@ -2,11 +2,11 @@
  "schema": "publicfunds.public-data/v1",
  "schema_version": "1.0.0",
  "kind": "manifest",
- "generated_at_sast": "2026-12-10T03:26:33+02:00",
+ "generated_at_sast": "2026-12-11T03:47:37+02:00",
  "build": {
-  "id": "B20261210T012324Z",
-  "as_of": "2026-12-10",
-  "code_commit": "89653e5",
+  "id": "B20261211T014355Z",
+  "as_of": "2026-12-11",
+  "code_commit": "6ecc894",
   "data_quality": {
    "pass": 58,
    "warn": 1,
@@ -67,8 +67,8 @@
   },
   {
    "name": "changes.json",
-   "bytes": 37059,
-   "sha256": "60406ed8a7391562e43e7d8c9fa9050be56887d7262126a807ea31139a91700c"
+   "bytes": 37871,
+   "sha256": "41b80eb1dcb2491643845c4c5551e0adad6a93fed86b20364615770ba39ec5a5"
   },
   {
    "name": "coverage.json",
@@ -78,12 +78,12 @@
   {
    "name": "departments.json",
    "bytes": 46085,
-   "sha256": "bcedb20c4dd788b204e99f96836d6cf687c0aaba36980d7fc47e286a06ca899c"
+   "sha256": "c61ca5159212be0af7b382b040df1a916137555abcadd31b5cf4a679f1b9cb08"
   },
   {
    "name": "feed.json",
    "bytes": 10957,
-   "sha256": "8961bc1edfef3306c410976ef1b5eadff7f52e68a614ff3b3ad3dbcb0dfafd25"
+   "sha256": "e118294a3c6f7b1724bdf7c90d2db5c441a2d9ebd2cda0bfdb9c271617af7d4b"
   },
   {
    "name": "flags.json",
@@ -93,12 +93,12 @@
   {
    "name": "municipalities.json",
    "bytes": 1620318,
-   "sha256": "bbac2215c5c3cb88f4667d8c9bf2ed2caf352158faeda9c630486f0716f344fb"
+   "sha256": "e10248d2085264895681f997522eee4c3b77c4899f3715b75544adeace452459"
   },
   {
    "name": "prices.json",
    "bytes": 42840,
-   "sha256": "5b7bcebfa38441fc8c9a141ec15454becf23f24960a3a09a7b2fa08bb31c3549"
+   "sha256": "d8a50b548bf45ea17aed40c61a8a118d187b98540a9eeeed941ed7709214ce56"
   },
   {
    "name": "tenders-summary.json",
@@ -224,7 +224,7 @@
    "page": "https://mfma-2024.agsa.co.za/",
    "licence": null,
    "last_run_status": "unchanged",
-   "last_run_sast": "2026-12-10T03:23:24+02:00",
+   "last_run_sast": "2026-12-11T03:43:55+02:00",
    "last_new_data_sast": "2026-10-20T08:05:11+02:00",
    "last_checked_sast": "2026-10-20T08:05:11+02:00",
    "raw_files": 4,
@@ -266,9 +266,9 @@
    "page": "https://www.dmpr.gov.za/Branches/Petroleum-Resources/Fuel-Prices",
    "licence": "Public government information (DMPR / CEF). Source: DMPR, https://www.dmpr.gov.za/Terms-Conditions . (c) Department of Mineral and Petroleum Resources; reproduced as published; no commercial use",
    "last_run_status": "unchanged",
-   "last_run_sast": "2026-12-10T03:23:21+02:00",
+   "last_run_sast": "2026-12-11T03:43:52+02:00",
    "last_new_data_sast": "2026-12-07T03:23:00+02:00",
-   "last_checked_sast": "2026-12-10T03:23:21+02:00",
+   "last_checked_sast": "2026-12-11T03:43:52+02:00",
    "raw_files": 11,
    "freshness_slo_days": 35,
    "problem": null
@@ -280,12 +280,12 @@
    "page": "https://data.etenders.gov.za/",
    "licence": "CC BY 4.0 (portal) / PDDL (API spec): attribute National Treasury",
    "last_run_status": "partial",
-   "last_run_sast": "2026-12-10T03:23:06+02:00",
+   "last_run_sast": "2026-12-11T03:33:17+02:00",
    "last_new_data_sast": "2026-12-10T03:22:28+02:00",
-   "last_checked_sast": "2026-12-10T03:22:28+02:00",
+   "last_checked_sast": "2026-12-11T03:27:21+02:00",
    "raw_files": 105,
    "freshness_slo_days": 2,
-   "problem": "delta page 2: https://ocds-api.etenders.gov.za/api/OCDSReleases failed after 5 attempts: HTTP 500"
+   "problem": "delta page 1: https://ocds-api.etenders.gov.za/api/OCDSReleases failed after 5 attempts: ConnectError: [SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1029)"
   },
   {
    "id": "imf_cpi",
@@ -294,9 +294,9 @@
    "page": "https://data.imf.org/en/datasets/IMF.STA:CPI",
    "licence": "Source: International Monetary Fund, Consumer Price Index (CPI), https://data.imf.org/en/datasets/IMF.STA:CPI; IMF terms for statistical data; underlying data: Stats SA headline CPI (all urban areas)",
    "last_run_status": "ok",
-   "last_run_sast": "2026-12-10T03:23:24+02:00",
-   "last_new_data_sast": "2026-12-10T03:23:24+02:00",
-   "last_checked_sast": "2026-12-10T03:23:24+02:00",
+   "last_run_sast": "2026-12-11T03:43:55+02:00",
+   "last_new_data_sast": "2026-12-11T03:43:55+02:00",
+   "last_checked_sast": "2026-12-11T03:43:55+02:00",
    "raw_files": 1,
    "freshness_slo_days": 120,
    "problem": null
@@ -308,9 +308,9 @@
    "page": "https://municipalmoney.gov.za/",
    "licence": "Municipal Money terms of use (attribute National Treasury)",
    "last_run_status": "unchanged",
-   "last_run_sast": "2026-12-10T03:22:22+02:00",
+   "last_run_sast": "2026-12-11T03:27:19+02:00",
    "last_new_data_sast": "2026-12-09T03:19:37+02:00",
-   "last_checked_sast": "2026-12-10T03:22:22+02:00",
+   "last_checked_sast": "2026-12-11T03:27:19+02:00",
    "raw_files": 18,
    "freshness_slo_days": 7,
    "problem": null
@@ -321,13 +321,13 @@
    "publisher": "National Treasury",
    "page": "https://vulekamali.gov.za/datasets/budgeted-and-actual-national-expenditure",
    "licence": "Vulekamali open data (attribute National Treasury)",
-   "last_run_status": "unchanged",
-   "last_run_sast": "2026-12-10T03:23:16+02:00",
+   "last_run_status": "failed",
+   "last_run_sast": "2026-12-11T03:43:46+02:00",
    "last_new_data_sast": "2026-10-19T09:38:04+02:00",
    "last_checked_sast": "2026-12-10T03:23:16+02:00",
    "raw_files": 1,
    "freshness_slo_days": 10,
-   "problem": null
+   "problem": "https://vulekamali.gov.za/datasets/budgeted-and-actual-national-expenditure failed after 2 attempts: ConnectError: [SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:102"
   },
   {
    "id": "oecd_cpi",
@@ -336,9 +336,9 @@
    "page": "https://data-explorer.oecd.org/",
    "licence": "CC BY 4.0 (OECD); underlying data: Statistics South Africa",
    "last_run_status": "unchanged",
-   "last_run_sast": "2026-12-10T03:23:22+02:00",
+   "last_run_sast": "2026-12-11T03:43:52+02:00",
    "last_new_data_sast": "2026-10-19T20:36:51+02:00",
-   "last_checked_sast": "2026-12-10T03:23:22+02:00",
+   "last_checked_sast": "2026-12-11T03:43:52+02:00",
    "raw_files": 1,
    "freshness_slo_days": 400,
    "problem": null
@@ -350,7 +350,7 @@
    "page": "https://data.etenders.gov.za/",
    "licence": "National Treasury OCPO",
    "last_run_status": "awaiting_manual_drop",
-   "last_run_sast": "2026-12-10T03:23:08+02:00",
+   "last_run_sast": "2026-12-11T03:41:23+02:00",
    "last_new_data_sast": null,
    "last_checked_sast": null,
    "raw_files": 0,
@@ -363,13 +363,13 @@
    "publisher": "National Treasury OCPO",
    "page": "https://ocpo.treasury.gov.za/",
    "licence": "Public register (National Treasury); used only to count leads, never published here",
-   "last_run_status": "unchanged",
-   "last_run_sast": "2026-12-10T03:23:08+02:00",
+   "last_run_status": "failed",
+   "last_run_sast": "2026-12-11T03:41:23+02:00",
    "last_new_data_sast": "2026-10-19T09:37:48+02:00",
    "last_checked_sast": "2026-12-10T03:23:08+02:00",
    "raw_files": 1,
    "freshness_slo_days": 8,
-   "problem": null
+   "problem": "https://ocpo.treasury.gov.za/RestrictedSupplier/RestrictedSuppliersReport.pdf failed after 5 attempts: HTTP 504"
   },
   {
    "id": "s71_noncompliance",
