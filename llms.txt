@@ -1,0 +1,22 @@
+# PublicFunds SA
+
+> Official open data on South African public money: municipal and national department finances, Auditor-General findings and eTenders award records, with the gaps shown.
+
+- Status: DRAFT (not indexed; robots.txt Disallow: /; noindex, nofollow)
+- Licence: Software: AGPL-3.0. Data and text: CC BY-SA 4.0. Closed or proprietary use requires a written agreement (see COMMERCIAL.md). Official and third-party source material remains under its own terms.
+- Static HTML. The dashboard page uses JavaScript in the browser to show the data; the other pages and the open data files need no JavaScript.
+- Contact: privacy@grokforum.site
+
+## Pages
+
+- Home: https://publicfunds.grokforum.site/
+- Dashboard: https://publicfunds.grokforum.site/apps/public-dashboard/
+- Methodology: https://publicfunds.grokforum.site/method/
+- Privacy and contact: https://publicfunds.grokforum.site/privacy/
+- Sitemap: https://publicfunds.grokforum.site/sitemap.xml
+
+## Data
+
+- Data manifest: https://publicfunds.grokforum.site/public-data/v1/manifest.json
+- Data feed (JSON Feed): https://publicfunds.grokforum.site/public-data/v1/feed.json
+- Shared SA geography key: https://watch.grokforum.site/data/v1/geo/sa_geo_municipalities.json
