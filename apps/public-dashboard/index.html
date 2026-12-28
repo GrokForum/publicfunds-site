@@ -585,6 +585,10 @@ async function vTenders(params) {
       rows, "tender-buyers.csv", {limit: 150}));
   }
   setView("Tenders", el("p", {class: "lead"}, "Tender awards published by government buyers on National Treasury's eTenders portal. These are public records as published - not flags or findings. Award values can be multi-year, framework or estimated contract values, so a year's total is not that year's spending."),
+    /* CHG-2026-096: data-quality warning for the 2024 and 2025 eTenders award values (KE-007). Figures checked against public-data/v1 on 27 Dec 2026. */
+    el("div", {class: "card gapnote", id: "tenders-dq-warning", role: "note"},
+      el("p", {}, el("b", {}, "Data-quality warning: 2024 and 2025 award values (KE-007). "), "In the published eTenders data, none of the award values with a plausible value for 2024 or 2025 has cents. In 2024, 0 of 2,088 such values have non-zero cents (0.0%), and the known value is R1,342,750,054,046.00. In 2025, 0 of 1,774 have non-zero cents (0.0%), and the known value is R970,428,205,593.00. For comparison, in 2023, 59 of 1,405 (4.2%) had non-zero cents."),
+      el("p", {}, "The values are shown as published. The missing cents are in the upstream eTenders data. They are not caused by a calculation on this site. The upstream cause is unconfirmed, so the 2024 and 2025 totals may not be exact. Treat the 2024 and 2025 totals with care. In 2026, 1 of 870 plausible values (0.1%) has non-zero cents, so the pattern mostly continues. See ", el("a", {href: "/method/"}, "Methodology"), " and known error KE-007.")),
     table("All buyers, by year", [{label: "Year", value: r => r[0]}, {label: "Awards", num: 1, value: r => r[1].awards},
       {label: "Known value", num: 1, render: r => randCell(r[1].known_value), csvValue: r => r[1].known_value == null ? null : r[1].known_value / 100, csv: "known_value_rand"},
       {label: "No value published", num: 1, value: r => pct(r[1].missing_share)}, {label: "Implausible values", num: 1, value: r => r[1].implausible_value}], nat, "tenders-by-year.csv"),
