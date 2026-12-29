@@ -53,7 +53,7 @@ jobs:
           )
           bad = []
           for name in filter(None, tracked):
-              p = PurePosixPath(name)
+              p = PurePosixPath(name.lower())
               if (p.name in names or any(part in dirs for part in p.parts[:-1])
                       or any(fnmatch.fnmatchcase(p.name, pat) for pat in patterns)):
                   bad.append(name)

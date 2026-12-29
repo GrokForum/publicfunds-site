@@ -30,6 +30,9 @@ This change does not alter repository settings. The settings for this check are:
 
 ## Testing
 
+- The check for files that should not be published matches paths regardless of letter case. Seven cases with different capitalisation failed as expected, and ordinary files passed.
+
+
 - `actionlint` passed for the workflow. The final checks also accepted the ownership file.
 - The file check, manifest check and static site checks passed: 18 data files verified, 5 HTML pages and 1 inline script checked.
 - Eleven deliberate negative cases failed as expected: seven types of files that should not be published, altered data, invalid JavaScript, changed indexing restrictions and a broken internal link.
