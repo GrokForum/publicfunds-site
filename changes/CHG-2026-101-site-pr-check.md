@@ -15,7 +15,7 @@ The workflow has read-only contents permission, a 30-minute timeout and cancella
 
 The daily publisher in GrokForum/publicfunds-data (`thusa/site_repo.py`) previously wrote only its existing list of files to this repository. That version would remove this workflow, the ownership file and this record at the next publication. The publisher also stops when this repository has a new commit that differs from its recorded version.
 
-Before these files are added to `main`, the publisher must preserve them. After these files are added, the publisher's recorded version of this repository must be updated. The publisher's check on unexpected commits stays unchanged.
+Before these files are added to `main`, the publisher must preserve them. After these files are added, the publisher's recorded version of this repository must be updated. A move of the recorded site tip requires a CAB-approved change. The publisher's check on unexpected commits stays unchanged.
 
 ## Repository settings
 
@@ -32,7 +32,6 @@ This change does not alter repository settings. The settings for this check are:
 
 - The check for files that should not be published matches paths regardless of letter case. Seven cases with different capitalisation failed as expected, and ordinary files passed.
 
-
 - `actionlint` passed for the workflow. The final checks also accepted the ownership file.
 - The file check, manifest check and static site checks passed: 18 data files verified, 5 HTML pages and 1 inline script checked.
 - Eleven deliberate negative cases failed as expected: seven types of files that should not be published, altered data, invalid JavaScript, changed indexing restrictions and a broken internal link.
@@ -44,7 +43,7 @@ This change does not alter repository settings. The settings for this check are:
 
 ## How to revert
 
-If `pr-check / build-and-test` is a required status check, remove that requirement first. Then revert the changes with new forward commits (`git revert`) and update the publisher's recorded version of this repository.
+If `pr-check / build-and-test` is a required status check, remove that requirement first. Then revert the changes with new forward commits (`git revert`) and update the publisher's recorded version of this repository. A move of the recorded site tip requires a CAB-approved change.
 
 ## Result
 
