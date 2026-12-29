@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://grokforum.goatcounter.com; connect-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
 <meta name="referrer" content="no-referrer">
 <link rel="icon" href="data:,">
 <meta name="description" content="PublicFunds SA: where South African public money goes, from official open data - with the gaps shown honestly.">
@@ -1099,5 +1099,6 @@ window.addEventListener("hashchange", route);
 load("manifest.json").then(m => { $("#foot").append(" Data published ", dateSast(m.generated_at_sast), "."); }).catch(() => {});
 route();
 </script>
+<img src="https://grokforum.goatcounter.com/count?p=/publicfunds/apps/public-dashboard/" alt="" width="1" height="1">
 </body>
 </html>
