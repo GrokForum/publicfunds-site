@@ -1,0 +1,226 @@
+# CHG-2026-101: check site pull requests from a fresh checkout.
+# This workflow only reads repository contents and never deploys.
+name: Pull request check
+
+on:
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: pr-check-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
+defaults:
+  run:
+    shell: bash
+
+jobs:
+  build-and-test:
+    name: pr-check / build-and-test
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    permissions:
+      contents: read
+    env:
+      CI: "true"
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Check that local-only files are absent
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          import fnmatch
+          import subprocess
+          import sys
+          from pathlib import PurePosixPath
+
+          tracked = subprocess.check_output(["git", "ls-files", "-z"]).decode().split("\0")
+          dirs = {"drafts-local", "private-evidence", "private_evidence", "secrets", "data", "publicfunds-backups"}
+          names = {
+              ".env", ".popia-names.local", "site-publish.json", "titled-values.txt",
+              "private-evidence.txt", "private_names.local.txt", "approvals.md",
+          }
+          patterns = (
+              "*.env", ".env.*", "*.local", "*.local.*", "*private-evidence*", "*private_evidence*",
+              "*.pem", "*.key", "*.duckdb", "*.duckdb.wal", "*.parquet", "*.sqlite", "*.bkp",
+          )
+          bad = []
+          for name in filter(None, tracked):
+              p = PurePosixPath(name)
+              if (p.name in names or any(part in dirs for part in p.parts[:-1])
+                      or any(fnmatch.fnmatchcase(p.name, pat) for pat in patterns)):
+                  bad.append(name)
+          if bad:
+              print("Unexpected local-only files in the checkout:")
+              print("\n".join(bad))
+              sys.exit(1)
+          print("No local-only files found.")
+          PY
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5.6.0
+        with:
+          python-version: "3.13"
+      - name: Verify public data against the manifest
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          import hashlib
+          import json
+          from pathlib import Path
+
+          data = Path("public-data") / "v1"
+          manifest = json.loads((data / "manifest.json").read_text())
+          assert manifest["schema"] == "publicfunds.public-data/v1"
+          assert manifest["build"]["data_quality"]["fail"] == 0
+
+          listed = set()
+          for entry in manifest["files"]:
+              name = entry["name"]
+              assert Path(name).name == name and name not in listed, name
+              listed.add(name)
+              raw = (data / name).read_bytes()
+              assert len(raw) == entry["bytes"], f"size mismatch: {name}"
+              assert hashlib.sha256(raw).hexdigest() == entry["sha256"], f"sha256 mismatch: {name}"
+
+          actual = {p.relative_to(data).as_posix() for p in data.rglob("*") if p.is_file()}
+          assert actual == listed | {"manifest.json"}, sorted(actual ^ (listed | {"manifest.json"}))
+          for name in sorted(actual):
+              obj = json.loads((data / name).read_text())
+              if name == "feed.json":
+                  assert obj.get("version") == "https://jsonfeed.org/version/1.1" and isinstance(obj.get("items"), list), name
+              else:
+                  assert obj["schema"] == "publicfunds.public-data/v1", name
+          print(f"Manifest verified: {len(listed)} data files.")
+          PY
+      - name: Check and lint the static site
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          import subprocess
+          import tempfile
+          import xml.etree.ElementTree as ET
+          from html.parser import HTMLParser
+          from pathlib import Path
+          from urllib.parse import unquote, urlsplit
+
+          root = Path(".").resolve()
+          domain = "publicfunds.grokforum.site"
+          files = [f for f in subprocess.check_output(["git", "ls-files", "-z"]).decode().split("\0") if f]
+
+          pages = {"index.html", "apps/public-dashboard/index.html", "apps/public-dashboard/og-card.png",
+                   "robots.txt", ".nojekyll", "privacy/index.html", "404.html", "method/index.html"}
+          allowed = pages | {"CNAME", "LICENSE", "LICENSE-DATA", "COMMERCIAL.md", "README.md",
+                             "sitemap.xml", "llms.txt", ".github/workflows/pr-check.yml"}
+          errors = []
+          for f in files:
+              p = root / f
+              if p.is_symlink() or not p.is_file():
+                  errors.append(f"not a regular file: {f}")
+              elif f not in allowed and not (f.startswith("public-data/v1/") and f.count("/") == 2 and f.endswith(".json")) \
+                      and not (f.startswith("changes/") and f.endswith(".md")):
+                  errors.append(f"unexpected file: {f}")
+          for f in sorted(allowed | {"public-data/v1/manifest.json", "public-data/v1/feed.json"}):
+              if f not in files:
+                  errors.append(f"missing file: {f}")
+
+          if (root / "CNAME").read_bytes() != (domain + "\n").encode():
+              errors.append("CNAME differs from the expected domain")
+          if (root / "robots.txt").read_text() != "User-agent: *\nDisallow: /\n":
+              errors.append("robots.txt differs from the required indexing restriction")
+
+          def resolve(base, value):
+              u = urlsplit(value)
+              if u.scheme in ("http", "https") and u.netloc == domain:
+                  target = root / unquote(u.path).lstrip("/")
+              elif u.scheme or u.netloc:
+                  return None
+              else:
+                  target = root / unquote(u.path).lstrip("/") if u.path.startswith("/") else base / unquote(u.path)
+              if target.is_dir():
+                  target = target / "index.html"
+              return target.resolve()
+
+          class Page(HTMLParser):
+              def __init__(self):
+                  super().__init__()
+                  self.robots = []
+                  self.links = []
+                  self.scripts = []
+                  self.script = None
+                  self.html = False
+                  self.title = False
+
+              def handle_starttag(self, tag, attrs):
+                  a = dict(attrs)
+                  if tag == "html" and a.get("lang"):
+                      self.html = True
+                  if tag == "title":
+                      self.title = True
+                  if tag == "meta" and (a.get("name") or "").lower() == "robots":
+                      self.robots.append(a.get("content"))
+                  for key in ("href", "src"):
+                      if a.get(key):
+                          self.links.append(a[key])
+                  if tag == "script":
+                      self.script = []
+                      if a.get("type", "") not in ("", "text/javascript", "module", "application/javascript"):
+                          self.script = None
+
+              def handle_data(self, data):
+                  if self.script is not None:
+                      self.script.append(data)
+
+              def handle_endtag(self, tag):
+                  if tag == "script" and self.script is not None:
+                      self.scripts.append("".join(self.script))
+                      self.script = None
+
+          with tempfile.TemporaryDirectory() as tmp:
+              script_count = 0
+              for f in files:
+                  if not f.endswith(".html"):
+                      continue
+                  text = (root / f).read_text()
+                  page = Page()
+                  page.feed(text)
+                  page.close()
+                  if not text.lstrip().lower().startswith("<!doctype html>") or not page.html or not page.title:
+                      errors.append(f"HTML document structure is incomplete: {f}")
+                  if page.robots != ["noindex, nofollow"]:
+                      errors.append(f"missing or incorrect robots metadata: {f}")
+                  if "DRAFT" not in text:
+                      errors.append(f"missing DRAFT banner: {f}")
+                  for link in page.links:
+                      if not urlsplit(link).path:
+                          continue
+                      target = resolve((root / f).parent, link)
+                      if target is not None and (not target.is_relative_to(root) or not target.is_file()):
+                          errors.append(f"broken internal link in {f}: {link}")
+                  for script in page.scripts:
+                      script_count += 1
+                      js = Path(tmp) / f"script-{script_count}.js"
+                      js.write_text(script)
+                      result = subprocess.run(["node", "--check", str(js)], capture_output=True, text=True)
+                      if result.returncode:
+                          errors.append(f"JavaScript syntax error in {f}:\n{result.stderr}")
+
+          tree = ET.parse(root / "sitemap.xml")
+          ns = "{http://www.sitemaps.org/schemas/sitemap/0.9}"
+          locations = [e.text or "" for e in tree.findall(f"{ns}url/{ns}loc")]
+          if not locations:
+              errors.append("sitemap has no locations")
+          for loc in locations:
+              target = resolve(root, loc)
+              if not loc.startswith("https://" + domain + "/") or target is None or not target.is_relative_to(root) or not target.is_file():
+                  errors.append(f"invalid sitemap location: {loc}")
+
+          if errors:
+              raise SystemExit("\n".join(errors))
+          print(f"Site checks passed: {sum(f.endswith('.html') for f in files)} HTML pages, {script_count} inline scripts.")
+          PY
