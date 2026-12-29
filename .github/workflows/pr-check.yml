@@ -116,7 +116,7 @@ jobs:
           pages = {"index.html", "apps/public-dashboard/index.html", "apps/public-dashboard/og-card.png",
                    "robots.txt", ".nojekyll", "privacy/index.html", "404.html", "method/index.html"}
           allowed = pages | {"CNAME", "LICENSE", "LICENSE-DATA", "COMMERCIAL.md", "README.md",
-                             "sitemap.xml", "llms.txt", ".github/workflows/pr-check.yml"}
+                             "sitemap.xml", "llms.txt", ".github/workflows/pr-check.yml", ".github/CODEOWNERS"}
           errors = []
           for f in files:
               p = root / f
