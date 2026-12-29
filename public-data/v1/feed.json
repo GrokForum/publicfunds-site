@@ -7,6 +7,13 @@
  "language": "en-ZA",
  "items": [
   {
+   "id": "B20261229T012245Z-fd28e3d1b52958c7",
+   "url": "https://publicfunds.grokforum.site/apps/public-dashboard/#/changes",
+   "title": "New public data: build B20261229T012245Z",
+   "content_text": "Figures updated or corrected in: departments.json, municipalities.json, prices.json.",
+   "date_published": "2026-12-29T03:24:45+02:00"
+  },
+  {
    "id": "B20261228T012713Z-857e8c92521c0068",
    "url": "https://publicfunds.grokforum.site/apps/public-dashboard/#/changes",
    "title": "New public data: build B20261228T012713Z",
@@ -208,13 +215,6 @@
    "title": "New public data: build B20261130T011844Z",
    "content_text": "Figures updated or corrected in: departments.json, municipalities.json, prices.json.",
    "date_published": "2026-11-30T03:23:12+02:00"
-  },
-  {
-   "id": "B20261129T012129Z-37f2062668f05b40",
-   "url": "https://publicfunds.grokforum.site/apps/public-dashboard/#/changes",
-   "title": "New public data: build B20261129T012129Z",
-   "content_text": "Figures updated or corrected in: departments.json, municipalities.json, prices.json.",
-   "date_published": "2026-11-29T03:25:44+02:00"
   }
  ]
 }
