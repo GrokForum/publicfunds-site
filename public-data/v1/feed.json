@@ -7,6 +7,13 @@
  "language": "en-ZA",
  "items": [
   {
+   "id": "B20261230T012510Z-219a6001ce698f22",
+   "url": "https://publicfunds.grokforum.site/apps/public-dashboard/#/changes",
+   "title": "New public data: build B20261230T012510Z",
+   "content_text": "Figures updated or corrected in: departments.json, municipalities.json, prices.json.",
+   "date_published": "2026-12-30T03:27:10+02:00"
+  },
+  {
    "id": "B20261229T012245Z-fd28e3d1b52958c7",
    "url": "https://publicfunds.grokforum.site/apps/public-dashboard/#/changes",
    "title": "New public data: build B20261229T012245Z",
@@ -208,13 +215,6 @@
    "title": "New public data: build B20261201T011842Z",
    "content_text": "Coverage of core municipal data fell from 75.7% to 64.9%.",
    "date_published": "2026-12-01T03:22:01+02:00"
-  },
-  {
-   "id": "B20261130T011844Z-c4371747f32f4d77",
-   "url": "https://publicfunds.grokforum.site/apps/public-dashboard/#/changes",
-   "title": "New public data: build B20261130T011844Z",
-   "content_text": "Figures updated or corrected in: departments.json, municipalities.json, prices.json.",
-   "date_published": "2026-11-30T03:23:12+02:00"
   }
  ]
 }
