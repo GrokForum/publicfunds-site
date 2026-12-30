@@ -122,8 +122,9 @@ jobs:
               p = root / f
               if p.is_symlink() or not p.is_file():
                   errors.append(f"not a regular file: {f}")
-              elif f not in allowed and not (f.startswith("public-data/v1/") and f.count("/") == 2 and f.endswith(".json")) \
-                      and not (f.startswith("changes/") and f.endswith(".md")):
+              elif f.replace("\\", "/").split("/", 1)[0].strip().casefold() == "changes":
+                  errors.append(f"unexpected file under changes/: {f}")
+              elif f not in allowed and not (f.startswith("public-data/v1/") and f.count("/") == 2 and f.endswith(".json")):
                   errors.append(f"unexpected file: {f}")
           for f in sorted(allowed | {"public-data/v1/manifest.json", "public-data/v1/feed.json"}):
               if f not in files:
